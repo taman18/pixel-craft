@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -20,11 +20,6 @@ export function CustomCursor() {
   const springConfig = { stiffness: 300, damping: 28, mass: 0.5 };
   const x = useSpring(rawX, springConfig);
   const y = useSpring(rawY, springConfig);
-
-  const dotX = useSpring(rawX, { stiffness: 2000, damping: 60 });
-  const dotY = useSpring(rawY, { stiffness: 2000, damping: 60 });
-
-  const frameRef = useRef<number>(0);
 
   useEffect(() => {
     if (reduced) return;
@@ -50,13 +45,11 @@ export function CustomCursor() {
     window.addEventListener("mouseover", enter, { passive: true });
     window.addEventListener("mouseout", leave, { passive: true });
 
-    const frameId = frameRef.current;
     return () => {
       document.body.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", enter);
       window.removeEventListener("mouseout", leave);
-      cancelAnimationFrame(frameId);
     };
   }, [reduced, rawX, rawY, visible]);
 
@@ -68,10 +61,9 @@ export function CustomCursor() {
       <motion.div
         className="pointer-events-none fixed z-[9999] rounded-full border border-ink/40 mix-blend-difference"
         style={{
-          x,
-          y,
-          translateX: "-50%",
-          translateY: "-50%",
+          left: x,
+          top: y,
+          transform: "translate(-50%, -50%)",
           opacity: visible ? 1 : 0,
         }}
         animate={{
@@ -85,10 +77,9 @@ export function CustomCursor() {
       <motion.div
         className="pointer-events-none fixed z-[9999] h-1.5 w-1.5 rounded-full bg-volt"
         style={{
-          x: dotX,
-          y: dotY,
-          translateX: "-50%",
-          translateY: "-50%",
+          left: rawX,
+          top: rawY,
+          transform: "translate(-50%, -50%)",
           opacity: visible ? 1 : 0,
         }}
       />
