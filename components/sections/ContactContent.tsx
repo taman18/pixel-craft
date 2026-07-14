@@ -4,26 +4,25 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { staggerSlow, textRevealLine, fadeUp, staggerContainer } from "@/lib/motion";
 import { LeadForm } from "@/components/ui/LeadForm";
-
-const WHATSAPP_NUMBER = "919999999999";
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, mailtoHref, whatsappHref } from "@/lib/contact";
 
 const CONTACT_OPTIONS = [
   {
-    icon: "📱",
+    icon: "WA",
     label: "WhatsApp",
-    value: "+91 99999 99999",
-    href: `https://wa.me/${WHATSAPP_NUMBER}?text=I want a website`,
+    value: CONTACT_PHONE_DISPLAY,
+    href: whatsappHref(),
     external: true,
   },
   {
-    icon: "✉️",
+    icon: "EM",
     label: "Email",
-    value: "hello@pixelcraft.io",
-    href: "mailto:hello@pixelcraft.io",
+    value: CONTACT_EMAIL,
+    href: mailtoHref(),
     external: false,
   },
   {
-    icon: "📍",
+    icon: "IN",
     label: "Location",
     value: "Remote-first. Pan-India delivery.",
     href: null,
@@ -90,7 +89,7 @@ export function ContactContent() {
               <div className="flex flex-col gap-3">
                 {CONTACT_OPTIONS.map((opt) => (
                   <div key={opt.label} className="flex items-start gap-3 rounded-xl border border-ink/8 bg-surface p-3.5 md:gap-4 md:p-4">
-                    <span className="text-xl md:text-2xl" aria-hidden="true">{opt.icon}</span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-volt/25 bg-volt/10 text-[0.68rem] font-bold tracking-wider text-volt md:h-11 md:w-11" aria-hidden="true">{opt.icon}</span>
                     <div>
                       <p className="text-label text-ink-muted">{opt.label}</p>
                       {opt.href ? (
@@ -113,7 +112,7 @@ export function ContactContent() {
 
             {/* Response guarantee */}
             <motion.div variants={fadeUp} className="rounded-xl border border-volt/20 bg-volt/5 p-4 md:p-5">
-              <p className="text-[0.88rem] font-semibold text-ink md:text-[0.9rem]">⚡ Response Guarantee</p>
+              <p className="text-[0.88rem] font-semibold text-ink md:text-[0.9rem]">Response Guarantee</p>
               <p className="mt-1.5 text-[0.78rem] text-ink-muted md:text-body-sm">
                 We reply to every inquiry within <strong className="text-ink">24 hours</strong> — usually much faster. For urgent projects, WhatsApp us directly.
               </p>

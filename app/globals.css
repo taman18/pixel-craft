@@ -10,13 +10,14 @@
   --font-inter: 'Inter', system-ui, sans-serif;
 
   /* Color tokens */
-  --canvas: #0A0A0A;
-  --surface: #111111;
-  --surface-2: #1A1A1A;
-  --ink: #F5F5F0;
-  --ink-muted: #888884;
-  --volt: #E8FF47;
-  --volt-dim: #B8CC38;
+  --canvas: #07090D;
+  --surface: #10141B;
+  --surface-2: #171D26;
+  --ink: #F8F4EA;
+  --ink-muted: #9BA3AF;
+  --volt: #D8B76A;
+  --volt-dim: #B99445;
+  --line: rgba(248, 244, 234, 0.1);
 
   /* Layout */
   --grid-gutter: clamp(1rem, 5vw, 2rem);
@@ -60,7 +61,9 @@
   }
 
   body {
-    background-color: var(--canvas);
+    background:
+      linear-gradient(180deg, rgba(216, 183, 106, 0.04), transparent 38rem),
+      var(--canvas);
     color: var(--ink);
     /* Lenis requires this */
     overscroll-behavior: none;
@@ -99,22 +102,22 @@
   .text-display-2xl {
     font-size: clamp(2.75rem, 10vw, 10rem);
     line-height: 0.9;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
   .text-display-xl {
     font-size: clamp(2.25rem, 7vw, 7rem);
     line-height: 0.92;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   .text-display-lg {
     font-size: clamp(1.75rem, 5vw, 5rem);
     line-height: 0.95;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   .text-display-md {
     font-size: clamp(1.4rem, 3.5vw, 3.5rem);
     line-height: 1.05;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
 
   /* Label / eyebrow */
@@ -160,6 +163,19 @@
 
   /* Volt accent text */
   .text-volt { color: var(--volt); }
+
+  .premium-panel {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  }
+
+  .fine-grid {
+    background-image:
+      linear-gradient(rgba(248, 244, 234, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(248, 244, 234, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
 
   /* Scrollbar hide */
   .scrollbar-none {

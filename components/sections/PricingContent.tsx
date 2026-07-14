@@ -19,7 +19,7 @@ export function PricingContent() {
       <section className="bg-canvas pt-28 pb-12 md:pt-36 md:pb-16 lg:pt-48" aria-labelledby="pricing-heading">
         <div className="container-grid text-center">
           <motion.p className="text-label mb-4 text-volt md:mb-6" variants={fadeUp} initial="hidden" animate="visible">
-            Simple Pricing
+            Investment Plans
           </motion.p>
           <motion.h1
             id="pricing-heading"
@@ -28,7 +28,7 @@ export function PricingContent() {
             initial="hidden"
             animate="visible"
           >
-            {["No Surprises,", "Just Results."].map((line, i) => (
+            {["Clear Scope,", "Premium Delivery."].map((line, i) => (
               <span key={i} className="clip-text block">
                 <motion.span className="block" variants={textRevealLine}>{line}</motion.span>
               </span>
@@ -38,7 +38,7 @@ export function PricingContent() {
             className="mx-auto mt-4 max-w-xl text-body-md text-ink-muted md:mt-6 md:text-body-lg"
             variants={fadeUp} initial="hidden" animate="visible" transition={{ delay: 0.6 }}
           >
-            Every plan is fixed-price with no hidden fees. Pick what fits your stage — upgrade anytime.
+            Fixed-scope packages for teams that want polished execution, clean handoff, and no vague agency surprises.
           </motion.p>
         </div>
       </section>
@@ -66,8 +66,8 @@ export function PricingContent() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <span className="text-2xl md:text-3xl" aria-hidden="true">🔒</span>
-            <p className="text-[0.9rem] font-semibold text-ink md:text-body-md">7-Day Money-Back Guarantee</p>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-volt/30 bg-volt/10 text-[0.78rem] font-bold text-volt md:h-11 md:w-11" aria-hidden="true">OK</span>
+            <p className="text-[0.9rem] font-semibold text-ink md:text-body-md">7-Day Satisfaction Guarantee</p>
             <p className="max-w-sm text-[0.78rem] text-ink-muted md:max-w-md md:text-body-sm">
               Not happy within the first 7 days? Full refund, no questions asked.
             </p>

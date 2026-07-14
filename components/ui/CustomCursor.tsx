@@ -32,13 +32,17 @@ export function CustomCursor() {
       if (!visible) setVisible(true);
     };
 
+    const isCursorTarget = (target: EventTarget | null) =>
+      target instanceof HTMLElement && target.closest("a, button, [data-cursor-hover]");
+
     const enter = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (target.closest("a, button, [data-cursor-hover]")) setHovered(true);
+      if (isCursorTarget(target)) setHovered(true);
     };
     const leave = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.closest("a, button, [data-cursor-hover]")) setHovered(false);
+      const target = isCursorTarget(e.target);
+      const nextTarget = isCursorTarget(e.relatedTarget);
+      if (target && !nextTarget) setHovered(false);
     };
 
     window.addEventListener("mousemove", move, { passive: true });
@@ -69,7 +73,7 @@ export function CustomCursor() {
         animate={{
           width: hovered ? 48 : 24,
           height: hovered ? 48 : 24,
-          borderColor: hovered ? "rgba(232,255,71,0.8)" : "rgba(245,245,240,0.4)",
+          borderColor: hovered ? "rgba(216,183,106,0.8)" : "rgba(248,244,234,0.4)",
         }}
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
       />

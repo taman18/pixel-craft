@@ -28,11 +28,11 @@ export const MagneticButton = forwardRef<HTMLButtonElement, MagneticButtonProps>
     const { ref, x, y, magneticProps } = useMagneticEffect({ strength: reduced ? 0 : strength });
 
     const baseClasses =
-      "relative inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium text-[0.9rem] tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-volt focus-visible:ring-offset-2 focus-visible:ring-offset-canvas select-none";
+      "relative inline-flex min-h-12 items-center justify-center gap-2 rounded-full font-sans font-semibold text-[0.88rem] tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-volt focus-visible:ring-offset-2 focus-visible:ring-offset-canvas select-none";
 
     const variantClasses: Record<string, string> = {
-      primary: "bg-volt text-canvas px-8 py-4 hover:bg-volt-dim",
-      outline: "border border-ink/30 text-ink px-8 py-4 hover:border-volt hover:text-volt",
+      primary: "bg-volt text-canvas px-8 py-3.5 shadow-[0_16px_40px_rgba(216,183,106,0.18)] hover:bg-volt-dim",
+      outline: "border border-ink/15 bg-ink/[0.03] text-ink px-8 py-3.5 hover:border-volt/60 hover:text-volt",
       ghost: "text-ink px-4 py-2 hover:text-volt",
     };
 

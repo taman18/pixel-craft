@@ -6,7 +6,7 @@ import { staggerSlow, textRevealLine, fadeUp } from "@/lib/motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const HEADLINE_LINES = ["We Build", "Digital", "Experiences."];
+const HEADLINE_LINES = ["Premium", "Digital", "Products."];
 
 export function Hero() {
   const reduced = useReducedMotion();
@@ -28,13 +28,9 @@ export function Hero() {
     >
       {/* Background */}
       <motion.div className="pointer-events-none absolute inset-0 z-0" style={{ y: bgY }} aria-hidden="true">
-        <div
-          className="absolute inset-0 opacity-[0.15]"
-          style={{ backgroundImage: "radial-gradient(circle, #888884 1px, transparent 1px)", backgroundSize: "40px 40px" }}
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,transparent_30%,#0A0A0A_100%)]" />
-        <div className="absolute -left-20 -top-20 h-[400px] w-[400px] rounded-full bg-volt opacity-[0.04] blur-[120px] md:-left-32 md:-top-32 md:h-[600px] md:w-[600px]" />
-        <div className="absolute -bottom-20 -right-20 h-[300px] w-[300px] rounded-full bg-volt opacity-[0.03] blur-[100px] md:-bottom-32 md:-right-32 md:h-[500px] md:w-[500px]" />
+        <div className="absolute inset-0 fine-grid opacity-70" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,13,0.28),#07090D_88%)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-volt/40 to-transparent" />
       </motion.div>
 
       {/* Content */}
@@ -50,7 +46,7 @@ export function Hero() {
           animate="visible"
           transition={{ delay: 0.2 }}
         >
-          IT Services & Digital Studio
+          Product Engineering Studio
         </motion.p>
 
         {/* Headline */}
@@ -65,7 +61,7 @@ export function Hero() {
             <span key={i} className="clip-text block">
               <motion.span className="block" variants={textRevealLine}>
                 {i === 2 ? (
-                  <>Experiences<span className="text-volt">.</span></>
+                  <>Products<span className="text-volt">.</span></>
                 ) : (
                   line
                 )}
@@ -82,20 +78,34 @@ export function Hero() {
           animate="visible"
           transition={{ delay: 0.9 }}
         >
-          <p className="max-w-sm text-body-md text-ink-muted md:text-body-lg">
-            PixelCraft turns complex ideas into{" "}
-            <span className="text-ink">fast, beautiful products</span> — from strategy to shipped code.
+          <p className="max-w-lg text-body-md text-ink-muted md:text-body-lg">
+            PixelCraft designs and engineers{" "}
+            <span className="text-ink">high-performing websites, SaaS platforms, and mobile apps</span> with the finish your best product deserves.
           </p>
 
           {/* Buttons: stack on mobile, row on sm+ */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <MagneticButton variant="primary" strength={0.4} className="w-full sm:w-auto">
-              Start a Project
+              Start a Build
             </MagneticButton>
             <MagneticButton variant="outline" strength={0.2} className="w-full sm:w-auto">
-              See Our Work ↓
+              View Work
             </MagneticButton>
           </div>
+        </motion.div>
+
+        <motion.div
+          className="mt-10 grid w-full max-w-3xl grid-cols-1 border-y border-ink/10 sm:grid-cols-3"
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 1.05 }}
+        >
+          {["Strategy", "Design Systems", "Full-Stack Delivery"].map((item) => (
+            <div key={item} className="border-ink/10 py-4 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-ink-muted sm:border-r sm:px-5 last:sm:border-r-0">
+              {item}
+            </div>
+          ))}
         </motion.div>
 
         {/* Scroll indicator — hidden on very small screens to save space */}

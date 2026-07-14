@@ -13,7 +13,7 @@ const STATS = [
 
 export function Stats() {
   return (
-    <section id="stats" className="bg-surface py-20 md:py-32 lg:py-48" aria-labelledby="stats-heading">
+    <section id="stats" className="border-y border-ink/10 bg-surface py-20 md:py-32 lg:py-48" aria-labelledby="stats-heading">
       <div className="container-grid">
         <motion.h2
           id="stats-heading"
@@ -23,7 +23,7 @@ export function Stats() {
           whileInView="visible"
           viewport={{ once: true, margin: "-10%" }}
         >
-          {["Numbers", "That Matter."].map((line, i) => (
+          {["Proof In", "Production."].map((line, i) => (
             <span key={i} className="clip-text block">
               <motion.span className="block" variants={textRevealLine}>{line}</motion.span>
             </span>

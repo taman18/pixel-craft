@@ -9,9 +9,9 @@ const PROJECTS = [
     title: "Arcadia Finance",
     category: "Product Design + Engineering",
     year: "2024",
-    description: "A real-time trading dashboard handling $2B in daily volume. Zero layout shift, 100ms p99 render times.",
-    accent: "#E8FF47",
-    bg: "#111111",
+    description: "A real-time trading dashboard handling $2B in daily volume with zero layout shift and sub-100ms interactions.",
+    accent: "#D8B76A",
+    bg: "#10141B",
     wide: true,
   },
   {
@@ -21,7 +21,7 @@ const PROJECTS = [
     year: "2024",
     description: "Patient-first telehealth platform. Shipped iOS, Android, and web from one codebase in 12 weeks.",
     accent: "#ffffff",
-    bg: "#1A1A1A",
+    bg: "#171D26",
     wide: false,
   },
   {
@@ -29,9 +29,9 @@ const PROJECTS = [
     title: "Strata CMS",
     category: "Design System + Frontend",
     year: "2023",
-    description: "Headless CMS with a visual builder. 200+ components, fully accessible, dark and light modes.",
-    accent: "#E8FF47",
-    bg: "#0F0F0F",
+    description: "Headless CMS with a visual builder, 200+ production components, accessibility coverage, and theme support.",
+    accent: "#D8B76A",
+    bg: "#10141B",
     wide: false,
   },
   {
@@ -41,7 +41,7 @@ const PROJECTS = [
     year: "2023",
     description: "Supply-chain visibility platform across 40 countries. Real-time tracking, route optimisation, EDI integration.",
     accent: "#ffffff",
-    bg: "#111111",
+    bg: "#10141B",
     wide: true,
   },
 ];
@@ -74,7 +74,7 @@ export function Showcase() {
             whileInView="visible"
             viewport={{ once: true, margin: "-10%" }}
           >
-            A handful of projects we&apos;re proud of. Every one shipped on time.
+            Product-grade work across finance, health, logistics, commerce, and SaaS.
           </motion.p>
         </div>
 
@@ -111,7 +111,7 @@ function ProjectCard({ project }: { project: (typeof PROJECTS)[number] }) {
   return (
     <motion.article
       variants={fadeUp}
-      className={`group relative overflow-hidden rounded-xl md:rounded-2xl ${project.wide ? "md:col-span-2" : "col-span-1"}`}
+      className={`group relative overflow-hidden rounded-xl border border-ink/10 bg-surface ${project.wide ? "md:col-span-2" : "col-span-1"}`}
       initial="rest"
       whileHover="hover"
       animate="rest"
@@ -125,7 +125,7 @@ function ProjectCard({ project }: { project: (typeof PROJECTS)[number] }) {
           <ProjectVisual index={project.index} accent={project.accent} />
         </motion.div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas/92 via-canvas/18 to-transparent" />
 
         <div className="relative z-10 w-full p-4 md:p-6 lg:p-8">
           <div className="mb-1.5 flex items-center justify-between md:mb-2">
@@ -142,7 +142,7 @@ function ProjectCard({ project }: { project: (typeof PROJECTS)[number] }) {
             whileHover={{ height: "auto", opacity: 1 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
-            <a href="#" className="inline-flex items-center gap-1.5 text-body-sm font-medium text-volt" tabIndex={0}>
+            <a href="#" className="inline-flex items-center gap-1.5 text-body-sm font-semibold text-volt" tabIndex={0}>
               View case study →
             </a>
           </motion.div>
