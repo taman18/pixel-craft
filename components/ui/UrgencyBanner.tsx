@@ -31,10 +31,11 @@ export function UrgencyBanner() {
           </span>
           <button
             onClick={() => setDismissed(true)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-canvas/60 transition-colors hover:text-canvas"
+            data-cursor-hover
+            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-canvas/60 transition-colors hover:bg-canvas/10 hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-canvas/50"
             aria-label="Dismiss banner"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+            <svg className="pointer-events-none h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>

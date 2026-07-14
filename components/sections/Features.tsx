@@ -9,19 +9,19 @@ const SERVICES = [
   {
     number: "01",
     title: "Product Strategy",
-    description: "We map your users, market, and constraints into a clear product vision — then validate it before a single line of code is written.",
+    description: "We map your users, market, and constraints into a clear product direction, then validate the path before engineering begins.",
     tags: ["Discovery", "Roadmap", "UX Research"],
   },
   {
     number: "02",
     title: "Design Systems",
-    description: "Scalable component libraries built in Figma and code simultaneously. One source of truth, zero drift between design and production.",
+    description: "Scalable component libraries built across design and code. One source of truth, less rework, better release velocity.",
     tags: ["Figma", "Tokens", "Storybook"],
   },
   {
     number: "03",
     title: "Frontend Engineering",
-    description: "Performant, accessible, beautifully animated interfaces. We write the kind of code that scores 100 on Lighthouse and wins Awwwards.",
+    description: "Performant, accessible interfaces with refined motion, resilient layouts, and the discipline to stay fast in production.",
     tags: ["React", "Next.js", "Motion"],
   },
   {
@@ -66,7 +66,7 @@ export function Features() {
           whileInView="visible"
           viewport={{ once: true, margin: "-10%" }}
         >
-          What We Do
+          Capabilities
         </motion.p>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr] lg:gap-24">
@@ -81,7 +81,7 @@ export function Features() {
               whileInView="visible"
               viewport={{ once: true, margin: "-10%" }}
             >
-              {["Our", "Services"].map((line, i) => (
+              {["Built For", "Scale"].map((line, i) => (
                 <span key={i} className="clip-text block">
                   <motion.span className="block" variants={textRevealLine}>
                     {line}{i === 1 && <span className="text-volt">.</span>}
@@ -98,7 +98,7 @@ export function Features() {
               viewport={{ once: true, margin: "-10%" }}
               transition={{ delay: 0.3 }}
             >
-              Six disciplines, one team. We embed deep in your product and stay until it ships — and beyond.
+              Senior product thinking, clean engineering, and measurable delivery under one operating rhythm.
             </motion.p>
           </div>
 
@@ -129,7 +129,7 @@ function ServiceCard({ service }: ServiceCardProps) {
   return (
     <motion.article
       variants={fadeUp}
-      className="group relative border-t border-ink/10 py-6 transition-colors duration-300 last:border-b hover:border-ink/20 md:py-8"
+      className="group relative border-t border-ink/10 py-6 transition-colors duration-300 last:border-b hover:border-volt/30 md:py-8"
     >
       {/* Number + content grid — tighter on mobile */}
       <div className="grid grid-cols-[2.5rem_1fr] gap-4 md:grid-cols-[3rem_1fr] md:gap-6">
@@ -147,7 +147,7 @@ function ServiceCard({ service }: ServiceCardProps) {
             {service.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[0.65rem] font-medium uppercase tracking-wider text-ink-muted md:px-3 md:py-1 md:text-[0.7rem]"
+                className="rounded-full border border-ink/10 bg-ink/[0.02] px-2.5 py-0.5 text-[0.65rem] font-medium uppercase tracking-wider text-ink-muted md:px-3 md:py-1 md:text-[0.7rem]"
               >
                 {tag}
               </span>

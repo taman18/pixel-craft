@@ -21,15 +21,15 @@ const config: Config = {
       // ─── Color palette ───────────────────────────────────────────
       colors: {
         // Backgrounds
-        canvas: "#0A0A0A",       // near-black page bg
-        surface: "#111111",      // card/section surface
-        "surface-2": "#1A1A1A", // elevated surface
+        canvas: "#07090D",       // executive near-black page bg
+        surface: "#10141B",      // card/section surface
+        "surface-2": "#171D26", // elevated surface
         // Foregrounds
-        ink: "#F5F5F0",          // primary text (warm white)
-        "ink-muted": "#888884",  // secondary / muted text
+        ink: "#F8F4EA",          // primary text (warm white)
+        "ink-muted": "#9BA3AF",  // secondary / muted text
         // Accents
-        volt: "#E8FF47",         // acid-yellow primary accent
-        "volt-dim": "#B8CC38",   // hover/dim accent
+        volt: "#D8B76A",         // champagne primary accent
+        "volt-dim": "#B99445",   // hover/dim accent
       },
 
       // ─── Typography ───────────────────────────────────────────────
@@ -92,8 +92,8 @@ const config: Config = {
 
       // ─── Box shadow ───────────────────────────────────────────────
       boxShadow: {
-        "card-hover": "0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,255,71,0.08)",
-        "volt-glow": "0 0 40px rgba(232,255,71,0.15)",
+        "card-hover": "0 24px 70px rgba(0,0,0,0.42), 0 0 0 1px rgba(216,183,106,0.14)",
+        "volt-glow": "0 22px 70px rgba(216,183,106,0.12)",
       },
 
       // ─── Border radius ────────────────────────────────────────────

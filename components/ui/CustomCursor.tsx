@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -21,11 +21,6 @@ export function CustomCursor() {
   const x = useSpring(rawX, springConfig);
   const y = useSpring(rawY, springConfig);
 
-  const dotX = useSpring(rawX, { stiffness: 2000, damping: 60 });
-  const dotY = useSpring(rawY, { stiffness: 2000, damping: 60 });
-
-  const frameRef = useRef<number>(0);
-
   useEffect(() => {
     if (reduced) return;
 
@@ -37,26 +32,28 @@ export function CustomCursor() {
       if (!visible) setVisible(true);
     };
 
+    const isCursorTarget = (target: EventTarget | null) =>
+      target instanceof HTMLElement && target.closest("a, button, [data-cursor-hover]");
+
     const enter = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (target.closest("a, button, [data-cursor-hover]")) setHovered(true);
+      if (isCursorTarget(target)) setHovered(true);
     };
     const leave = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.closest("a, button, [data-cursor-hover]")) setHovered(false);
+      const target = isCursorTarget(e.target);
+      const nextTarget = isCursorTarget(e.relatedTarget);
+      if (target && !nextTarget) setHovered(false);
     };
 
     window.addEventListener("mousemove", move, { passive: true });
     window.addEventListener("mouseover", enter, { passive: true });
     window.addEventListener("mouseout", leave, { passive: true });
 
-    const frameId = frameRef.current;
     return () => {
       document.body.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", enter);
       window.removeEventListener("mouseout", leave);
-      cancelAnimationFrame(frameId);
     };
   }, [reduced, rawX, rawY, visible]);
 
@@ -68,16 +65,15 @@ export function CustomCursor() {
       <motion.div
         className="pointer-events-none fixed z-[9999] rounded-full border border-ink/40 mix-blend-difference"
         style={{
-          x,
-          y,
-          translateX: "-50%",
-          translateY: "-50%",
+          left: x,
+          top: y,
+          transform: "translate(-50%, -50%)",
           opacity: visible ? 1 : 0,
         }}
         animate={{
           width: hovered ? 48 : 24,
           height: hovered ? 48 : 24,
-          borderColor: hovered ? "rgba(232,255,71,0.8)" : "rgba(245,245,240,0.4)",
+          borderColor: hovered ? "rgba(216,183,106,0.8)" : "rgba(248,244,234,0.4)",
         }}
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
       />
@@ -85,10 +81,9 @@ export function CustomCursor() {
       <motion.div
         className="pointer-events-none fixed z-[9999] h-1.5 w-1.5 rounded-full bg-volt"
         style={{
-          x: dotX,
-          y: dotY,
-          translateX: "-50%",
-          translateY: "-50%",
+          left: rawX,
+          top: rawY,
+          transform: "translate(-50%, -50%)",
           opacity: visible ? 1 : 0,
         }}
       />

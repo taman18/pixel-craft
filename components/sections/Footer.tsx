@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUp } from "@/lib/motion";
+import { CONTACT_EMAIL, mailtoHref } from "@/lib/contact";
 
 const FOOTER_LINKS = {
   Services: ["Product Strategy", "Design Systems", "Frontend Engineering", "Full-Stack Development", "Growth & Analytics", "DevOps & Platform"],
@@ -31,10 +32,10 @@ export function Footer() {
               A digital studio crafting exceptional products since 2019. Remote-first, globally delivered.
             </p>
             <a
-              href="mailto:hello@pixelcraft.io"
+              href={mailtoHref()}
               className="link-underline mt-4 inline-block text-body-sm font-medium text-ink transition-colors hover:text-volt md:mt-6"
             >
-              hello@pixelcraft.io
+              {CONTACT_EMAIL}
             </a>
           </div>
 

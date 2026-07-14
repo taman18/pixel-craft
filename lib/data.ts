@@ -98,42 +98,42 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    icon: "🎯",
+    icon: "WB",
     title: "Business Websites",
     description:
       "High-converting marketing sites that turn visitors into clients. Fast, SEO-optimised, and built to sell.",
     features: ["Custom design", "Mobile-first", "SEO ready", "Lead forms", "WhatsApp integration"],
   },
   {
-    icon: "🛒",
+    icon: "EC",
     title: "E-Commerce Stores",
     description:
       "Shopify and custom storefronts built for maximum conversions. Payments, inventory, and analytics included.",
     features: ["Product catalogue", "Stripe / Razorpay", "Inventory management", "Order tracking", "Admin dashboard"],
   },
   {
-    icon: "📱",
+    icon: "MA",
     title: "Mobile Applications",
     description:
       "Cross-platform iOS and Android apps built in React Native. One codebase, two stores, shipped in weeks.",
     features: ["iOS + Android", "Push notifications", "Offline support", "App Store submission", "Analytics"],
   },
   {
-    icon: "⚙️",
+    icon: "WA",
     title: "Custom Web Apps",
     description:
       "SaaS platforms, dashboards, and internal tools. We handle the full stack — frontend to database.",
     features: ["Full-stack development", "REST APIs", "Auth & roles", "Real-time features", "Cloud deployment"],
   },
   {
-    icon: "🔍",
+    icon: "SP",
     title: "SEO & Performance",
     description:
       "Technical SEO audits, Core Web Vitals fixes, and content strategy to rank on page one.",
     features: ["Technical audit", "Core Web Vitals", "Content strategy", "Link building", "Monthly reporting"],
   },
   {
-    icon: "🔧",
+    icon: "SM",
     title: "Support & Maintenance",
     description:
       "Keep your site running at peak performance. Monthly updates, security patches, and priority support.",
@@ -164,7 +164,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     period: "one-time",
     description: "For businesses serious about converting visitors into clients.",
     highlight: true,
-    cta: "Get My Website",
+    cta: "Start Growth Build",
     features: [
       "10-page website",
       "Custom design",

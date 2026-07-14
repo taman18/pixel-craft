@@ -9,17 +9,17 @@ export function PricingCard({ plan }: { plan: PricingPlan }) {
   return (
     <motion.article
       variants={fadeUp}
-      className={`relative flex flex-col rounded-2xl border p-5 transition-all duration-300 md:p-6 ${
+      className={`relative flex flex-col rounded-xl border p-5 transition-all duration-300 md:p-6 ${
         plan.highlight
-          ? "border-volt bg-surface shadow-volt-glow sm:scale-[1.03]"
-          : "border-ink/10 bg-surface hover:border-ink/20"
+          ? "border-volt/55 bg-surface-2 shadow-volt-glow sm:scale-[1.02]"
+          : "border-ink/10 bg-surface hover:border-volt/25"
       }`}
     >
       {/* Most popular badge */}
       {plan.highlight && (
         <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-          <span className="rounded-full bg-volt px-4 py-1 font-sans text-[0.7rem] font-bold uppercase tracking-wider text-canvas">
-            Most Popular
+          <span className="rounded-full border border-volt/40 bg-canvas px-4 py-1 font-sans text-[0.7rem] font-bold uppercase tracking-wider text-volt">
+            Best Value
           </span>
         </div>
       )}
@@ -54,8 +54,8 @@ export function PricingCard({ plan }: { plan: PricingPlan }) {
           href="/contact"
           className={`block w-full rounded-xl py-3 text-center font-sans text-[0.88rem] font-bold transition-all duration-200 md:py-3.5 ${
             plan.highlight
-              ? "bg-volt text-canvas hover:bg-volt-dim"
-              : "border border-ink/20 text-ink hover:border-volt hover:text-volt"
+              ? "bg-volt text-canvas shadow-[0_14px_34px_rgba(216,183,106,0.16)] hover:bg-volt-dim"
+              : "border border-ink/15 bg-ink/[0.03] text-ink hover:border-volt/60 hover:text-volt"
           }`}
         >
           {plan.cta}

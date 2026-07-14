@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { staggerFast, navItem } from "@/lib/motion";
+import { whatsappHref } from "@/lib/contact";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -13,8 +14,6 @@ const NAV_LINKS = [
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
-
-const WHATSAPP_NUMBER = "919999999999"; // replace with real number
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +33,7 @@ export function Navbar() {
     <motion.header
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
         scrolled
-          ? "border-b border-ink/5 bg-canvas/90 backdrop-blur-xl"
+          ? "border-b border-ink/10 bg-canvas/88 shadow-[0_18px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl"
           : "bg-transparent"
       }`}
       initial={{ y: -80, opacity: 0 }}
@@ -45,9 +44,10 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="font-display text-[1.6rem] leading-none tracking-wide text-ink"
+          className="flex items-center gap-2 font-display text-[1.45rem] leading-none tracking-wide text-ink"
           aria-label="PixelCraft home"
         >
+          <span className="h-2.5 w-2.5 rounded-full bg-volt shadow-[0_0_18px_rgba(216,183,106,0.45)]" aria-hidden="true" />
           PIXEL<span className="text-volt">CRAFT</span>
         </Link>
 
@@ -76,20 +76,20 @@ export function Navbar() {
         {/* Desktop CTAs — lg+ only */}
         <div className="hidden items-center gap-3 lg:flex">
           <Link
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=I want a website`}
+            href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 font-sans text-[0.85rem] font-semibold text-white transition-opacity hover:opacity-90"
+            className="flex items-center gap-2 rounded-full border border-ink/10 bg-ink/5 px-5 py-2.5 font-sans text-[0.85rem] font-semibold text-ink transition-colors hover:border-volt/50 hover:text-volt"
             aria-label="Chat on WhatsApp"
           >
             <WhatsAppIcon />
-            WhatsApp
+            Talk to us
           </Link>
           <Link
             href="/contact"
-            className="rounded-full bg-volt px-6 py-2.5 font-sans text-[0.85rem] font-semibold text-canvas transition-colors hover:bg-volt-dim"
+            className="rounded-full bg-volt px-6 py-2.5 font-sans text-[0.85rem] font-semibold text-canvas shadow-[0_12px_32px_rgba(216,183,106,0.18)] transition-colors hover:bg-volt-dim"
           >
-            Get My Website
+            Start a Build
           </Link>
         </div>
 
@@ -130,18 +130,18 @@ export function Navbar() {
               ))}
               <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=I want a website`}
+                  href={whatsappHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-sans font-semibold text-white sm:w-auto"
+                  className="flex items-center justify-center gap-2 rounded-full border border-ink/10 bg-ink/5 px-6 py-3 font-sans font-semibold text-ink sm:w-auto"
                 >
-                  <WhatsAppIcon /> WhatsApp Us
+                  <WhatsAppIcon /> Talk to us
                 </Link>
                 <Link
                   href="/contact"
                   className="flex items-center justify-center rounded-full bg-volt px-6 py-3 font-sans font-semibold text-canvas sm:w-auto"
                 >
-                  Get My Website
+                  Start a Build
                 </Link>
               </div>
             </nav>
