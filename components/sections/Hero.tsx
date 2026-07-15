@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { staggerSlow, textRevealLine, fadeUp } from "@/lib/motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { HeroShowcase } from "@/components/sections/HeroShowcase";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const HEADLINE_LINES = ["Premium", "Digital", "Products."];
@@ -35,9 +36,11 @@ export function Hero() {
 
       {/* Content */}
       <motion.div
-        className="container-grid relative z-10 flex w-full flex-col items-start pt-28 pb-16 md:pt-40 md:pb-24"
+        className="container-grid relative z-10 grid w-full grid-cols-1 items-center gap-12 pt-28 pb-16 md:pt-40 md:pb-24 lg:grid-cols-2 lg:gap-16 xl:gap-20"
         style={{ y: contentY }}
       >
+        {/* Left — copy */}
+        <div className="flex flex-col items-start">
         {/* Eyebrow */}
         <motion.p
           className="text-label mb-6 text-volt md:mb-8"
@@ -119,6 +122,12 @@ export function Hero() {
           <div className="h-10 w-[1px] origin-top bg-gradient-to-b from-volt to-transparent md:h-12" />
           <span className="text-label text-ink-muted">Scroll</span>
         </motion.div>
+        </div>
+
+        {/* Right — device showcase */}
+        <div className="relative w-full lg:justify-self-end">
+          <HeroShowcase />
+        </div>
       </motion.div>
 
       {/* Bottom fade */}
